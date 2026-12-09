@@ -52,7 +52,7 @@ export function AuditSheet({
       }`}
     >
       <div
-        className="flex items-center justify-between rounded-[10px] px-4 py-2.5 mb-3"
+        className="flex items-center justify-between rounded-[10px] px-4 py-2.5 mb-3 print:py-2 print:mb-2"
         style={{ background: '#0A0A0B', WebkitPrintColorAdjust: 'exact', printColorAdjust: 'exact' }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -65,7 +65,7 @@ export function AuditSheet({
         </div>
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-4 print:grid-cols-4 gap-x-4 gap-y-2 mb-3 text-sm">
+      <div className="grid grid-cols-2 sm:grid-cols-4 print:grid-cols-4 gap-x-4 gap-y-2 mb-3 print:mb-2 text-sm">
         <Field label="Van">
           <p className="font-bold">{van ? van.code : '-'}</p>
         </Field>
@@ -80,7 +80,7 @@ export function AuditSheet({
         </Field>
       </div>
 
-      <p className="text-[9px] text-black/50 mb-2">
+      <p className="text-[9px] text-black/50 mb-2 print:mb-1">
         <b>Stock</b> = what the van should carry · <b>Count</b> = what&apos;s in the van · <b>Adj</b> = Stock &minus;
         Count (+ add to van, &minus; take out)
       </p>
@@ -103,7 +103,7 @@ export function AuditSheet({
         </div>
       )}
 
-      <div className="grid grid-cols-2 gap-8 mt-5 pt-3 border-t border-black/15 break-inside-avoid">
+      <div className="grid grid-cols-2 gap-8 mt-5 pt-3 print:mt-3 print:pt-2 border-t border-black/15 break-inside-avoid">
         <Field label="Technician signature">
           <div className="border-b border-black/40 h-7" />
         </Field>
@@ -150,12 +150,12 @@ function Section({ section, isFirst, counts, onCountChange, editStock, onStockCh
   // ends a column on its own.
   return (
     <Fragment>
-      <div className={`break-inside-avoid ${isFirst ? '' : 'pt-2.5'}`}>
+      <div className={`break-inside-avoid ${isFirst ? '' : 'pt-2.5 print:pt-1.5'}`}>
         <div className="flex items-baseline justify-between border-b-2 border-black pb-0.5">
           <span className="text-[10.5px] font-extrabold uppercase tracking-[0.1em]">{section.label}</span>
           <span className="text-[9px] text-black/40">{section.items.length}</span>
         </div>
-        <div style={grid} className="text-[8.5px] font-semibold uppercase tracking-wide text-black/50 py-0.5">
+        <div style={grid} className="text-[8.5px] font-semibold uppercase tracking-wide text-black/50 py-0.5 print:py-0">
           <span>Item</span>
           {hasCodes && <span className="text-right">Code</span>}
           <span className="text-center">Stock</span>
@@ -172,11 +172,11 @@ function Section({ section, isFirst, counts, onCountChange, editStock, onStockCh
 function Row({ it, grid, hasCodes, count, onCountChange, editStock, onStockChange }) {
   const adj = adjustmentFor(it.stockLevel, count);
   const adjColor = adj > 0 ? '#B42318' : adj < 0 ? '#1D4ED8' : '#000';
-  const box = 'h-[17px] w-full border border-black/35 rounded-[3px] text-center text-[10.5px] leading-[15px] tabular-nums';
+  const box = 'h-[17px] w-full border border-black/35 rounded-[3px] text-center text-[10.5px] leading-[15px] tabular-nums print:h-[13px] print:leading-[11px] print:text-[9px]';
 
   return (
-    <div style={grid} className="border-b border-black/10 py-[1.5px] break-inside-avoid">
-      <span className="text-[10.5px] print:text-[9.5px] leading-tight">{it.name}</span>
+    <div style={grid} className="border-b border-black/10 py-[1.5px] print:py-0 break-inside-avoid">
+      <span className="text-[10.5px] print:text-[9px] print:leading-[1.15] leading-tight">{it.name}</span>
       {hasCodes && (
         <span className="text-right text-[9.5px] print:text-[8.5px] text-black/50 tabular-nums">
           {it.invCode ? `#${it.invCode}` : ''}
