@@ -13,14 +13,13 @@ Items are grouped into Drawers & Mounts (1xxx), Printers (2xxx), Payment Termina
 
 - Filter buttons on Load Van and Items: **All** (default) shows everything except Atypical; category buttons are multi-select and show how many items each holds. Lists are grouped under category headings.
 - Atypical items only show when their button is on, or when searching. Search always covers every item and ignores the buttons.
-- Atypical items stay off the printed audit sheets.
 - New items get a category picked from their leading number, which can be changed when adding or later with Edit in the Items tab.
 
 ### Inventory Management
 - Pick a van, tap **+** for each item loaded into it, then **Send**. The Send button names the van; taps survive switching tabs, switching vans asks before discarding them, and each phone remembers its last van. A send is all-or-nothing, so retrying after a failure never double-counts. **Clear** wipes the unsent taps if you make a mistake.
 - **History** shows everything confirmed as loaded into that van over a date range.
 - **All Vans** shows totals loaded into every van over a date range.
-- **Print Audit Sheet / Print Multiple** prints blank count sheets (every item with an empty Count box) for one or more vans. Also available on the Supply Chain Incoming tab.
+- **Print Audit Sheet / Print Multiple** opens the van audit sheet: the van baseline (Equipment, Accessories & Cables, Consumables, Tools, Low Voltage Kit, Tool Box, Cleaning) with **Stock** (what the van should carry), **Count** and **Adj** (Stock - Count: + add to van, - take out). Toggle boxes at the top pick which sections show and print (remembered per device). On the single-van sheet, counts can be typed in and the adjustment fills itself in; counts are kept on that device until cleared. Print Multiple prints blank Count/Adj boxes. Supply Chain can **Edit stock levels** (they apply to every van). The baseline was seeded from "Van Baseline Inventory.docx" (`lib/baselineSeed.js`, table `baseline_items`). Also available on the Supply Chain Incoming tab.
 
 ### Supply Chain
 - **Incoming** watches additions arrive live (refreshes every 4 seconds) and shows which vans have something waiting. **Update completed** logs them as loaded and clears the list.
